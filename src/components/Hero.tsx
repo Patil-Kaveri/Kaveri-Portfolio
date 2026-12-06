@@ -140,7 +140,7 @@ export default function Hero() {
 
             {/* Intro */}
             <p className="hero-animate opacity-0 text-sm sm:text-base text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              Hi! I'm Kaveri Patil, a 3rd year B.Tech CSE–AI student at Parul University. I enjoy
+              Hi! I'm Kaveri Patil, a 4th year B.Tech CSE–AI student at Parul University. I enjoy
               exploring technology and building practical solutions. I'm passionate about AI, logical
               problem-solving, and creating real-world applications.
             </p>

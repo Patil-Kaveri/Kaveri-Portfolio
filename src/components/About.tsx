@@ -127,11 +127,14 @@ export default function About() {
                         <Calendar className="w-3 h-3" />
                         Expected Graduation: 2027
                       </span>
+                      <span className="text-xs text-muted-foreground">
+                        Current CGPA: 8.37
+                      </span>
                     </div>
                   </div>
                   <div className="pt-2 border-t border-border">
                     <p className="text-xs text-muted-foreground">
-                      Currently in 3rd year, focusing on AI/ML coursework, web development, and
+                      Currently in 4th year, focusing on AI/ML coursework, web development, and
                       backend systems.
                     </p>
                   </div>
@@ -195,7 +198,7 @@ export default function About() {
               <div className="grid grid-cols-3 gap-3 mt-6">
                 {[
                   { value: '3+', label: 'Projects' },
-                  { value: '3rd', label: 'Year' },
+                  { value: '4th', label: 'Year' },
                   { value: '5+', label: 'Technologies' },
                 ].map((stat) => (
                   <div

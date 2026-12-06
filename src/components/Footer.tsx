@@ -109,7 +109,7 @@ export default function Footer() {
               Connect
             </h4>
             <p className="text-xs mb-1" style={{ color: 'oklch(0.60 0.02 265)' }}>
-              kaveripatil124@gmail.com
+              patilkaveri313@gmail.com
             </p>
             <p className="text-xs mb-4" style={{ color: 'oklch(0.60 0.02 265)' }}>
               +91 7058285576
