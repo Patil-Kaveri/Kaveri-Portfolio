@@ -1,164 +1,87 @@
-import { Github, Linkedin, Heart } from 'lucide-react';
+import { ArrowUp, Github, Heart, Linkedin } from 'lucide-react';
 import { SiCodechef, SiLeetcode } from 'react-icons/si';
 
 const socialLinks = [
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaveri-patil-72692233b/' },
   { icon: Github, label: 'GitHub', href: 'https://github.com/Patil-Kaveri' },
+  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaveri-patil-72692233b/' },
   { icon: SiCodechef, label: 'CodeChef', href: 'https://www.codechef.com/users/patilkaveri313' },
   { icon: SiLeetcode, label: 'LeetCode', href: 'https://leetcode.com/u/Kaveripatil2004/' },
 ];
 
 const navLinks = [
-  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'DSA & Stats', href: '#coding' },
+  { label: 'Certificates', href: '#certifications' },
+  { label: 'Terminal', href: '#terminal' },
   { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export default function Footer() {
-  const handleNavClick = (href: string) => {
-    const id = href.replace('#', '');
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const handleBackToTop = () => {
+    document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const appId = encodeURIComponent(
-    typeof window !== 'undefined' ? window.location.hostname : 'kaveri-portfolio'
-  );
-
   return (
-    <footer className="relative overflow-hidden">
-      {/* Gradient background */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'linear-gradient(135deg, oklch(0.13 0.02 265) 0%, oklch(0.17 0.03 270) 50%, oklch(0.13 0.02 265) 100%)',
-        }}
-      />
-      {/* Subtle mesh overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage: `radial-gradient(circle, oklch(0.80 0.10 265) 1px, transparent 1px)`,
-          backgroundSize: '28px 28px',
-        }}
-      />
-      {/* Top accent line */}
-      <div
-        className="absolute top-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg, transparent, oklch(0.45 0.22 264 / 0.5), oklch(0.60 0.18 290 / 0.5), transparent)' }}
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid sm:grid-cols-3 gap-8 mb-10">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-3">
-              <div
-                className="w-8 h-8 rounded-lg flex items-center justify-center shadow-md"
-                style={{ background: 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))' }}
-              >
-                <span className="text-white text-xs font-bold">K</span>
-              </div>
-              <span className="font-bold text-sm" style={{ color: 'oklch(0.92 0.01 265)' }}>
-                Kaveri Suresh Patil
+    <footer className="border-t border-slate-800 bg-[#040811] text-slate-300">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <a href="#home" className="flex items-center gap-2.5 self-start">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 text-xs font-bold text-white">
+              KP
+            </span>
+            <span>
+              <span className="block text-xs font-bold text-white">Kaveri Suresh Patil</span>
+              <span className="mt-0.5 block text-[10px] text-slate-500">
+                B.Tech CSE–AI Student · Parul University &apos;27
               </span>
-            </div>
-            <p className="text-xs leading-relaxed max-w-xs" style={{ color: 'oklch(0.60 0.02 265)' }}>
-              B.Tech CSE–AI Student at Parul University. Passionate about AI, web development, and
-              building real-world solutions.
-            </p>
-          </div>
+            </span>
+          </a>
 
-          {/* Quick Links */}
-          <div>
-            <h4
-              className="text-xs font-semibold uppercase tracking-widest mb-4"
-              style={{ color: 'oklch(0.50 0.04 265)' }}
-            >
-              Quick Links
-            </h4>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
-                    className="text-xs transition-all duration-200 hover:translate-x-0.5"
-                    style={{ color: 'oklch(0.60 0.02 265)' }}
-                    onMouseEnter={(e) => {
-                      (e.currentTarget as HTMLElement).style.color = 'oklch(0.75 0.10 264)';
-                    }}
-                    onMouseLeave={(e) => {
-                      (e.currentTarget as HTMLElement).style.color = 'oklch(0.60 0.02 265)';
-                    }}
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact & Social */}
-          <div>
-            <h4
-              className="text-xs font-semibold uppercase tracking-widest mb-4"
-              style={{ color: 'oklch(0.50 0.04 265)' }}
-            >
-              Connect
-            </h4>
-            <p className="text-xs mb-1" style={{ color: 'oklch(0.60 0.02 265)' }}>
-              patilkaveri313@gmail.com
-            </p>
-            <p className="text-xs mb-4" style={{ color: 'oklch(0.60 0.02 265)' }}>
-              +91 7058285576
-            </p>
-            <div className="flex gap-2">
-              {socialLinks.map((social) => (
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-3 gap-y-2 lg:max-w-xl lg:justify-center">
+            {navLinks.map((link, index) => (
+              <span key={link.href} className="inline-flex items-center gap-3">
                 <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-                  style={{
-                    border: '1px solid oklch(0.30 0.03 265)',
-                    color: 'oklch(0.55 0.03 265)',
-                  }}
-                  onMouseEnter={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.background = 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))';
-                    el.style.color = 'white';
-                    el.style.borderColor = 'transparent';
-                    el.style.boxShadow = '0 4px 16px rgba(80,80,200,0.35)';
-                  }}
-                  onMouseLeave={(e) => {
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.background = '';
-                    el.style.color = 'oklch(0.55 0.03 265)';
-                    el.style.borderColor = 'oklch(0.30 0.03 265)';
-                    el.style.boxShadow = '';
-                  }}
+                  href={link.href}
+                  className="text-[10px] text-slate-400 transition hover:text-cyan-300"
                 >
-                  <social.icon className="w-3.5 h-3.5" />
+                  {link.label}
                 </a>
-              ))}
-            </div>
+                {index < navLinks.length - 1 && <span className="text-[9px] text-slate-700">·</span>}
+              </span>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 self-start lg:self-auto">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-400 transition hover:border-cyan-500/40 hover:text-cyan-300"
+              >
+                <social.icon className="h-3.5 w-3.5" />
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={handleBackToTop}
+              aria-label="Back to top"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/70 text-slate-400 transition hover:border-cyan-500/40 hover:text-cyan-300"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div
-          className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3"
-          style={{ borderColor: 'oklch(0.25 0.02 265)' }}
-        >
-          <p className="text-xs" style={{ color: 'oklch(0.45 0.02 265)' }}>
-            © {new Date().getFullYear()} Kaveri Suresh Patil. All rights reserved.
-          </p>
-          <p className="text-xs flex items-center gap-1" style={{ color: 'oklch(0.45 0.02 265)' }}>
-            Built with{' '}
-            <Heart className="w-3 h-3 fill-rose-400 text-rose-400" />{' '}
-            using React, Vite & Tailwind
+        <div className="mt-6 flex flex-col gap-2 border-t border-slate-800/80 pt-4 text-[10px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Kaveri Suresh Patil. All rights reserved.</p>
+          <p className="inline-flex items-center gap-1">
+            Built with <Heart className="h-3 w-3 fill-rose-400 text-rose-400" /> using React, Vite &amp; Tailwind
           </p>
         </div>
       </div>

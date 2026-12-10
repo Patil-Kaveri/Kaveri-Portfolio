@@ -1,48 +1,50 @@
 import { useEffect, useRef } from 'react';
-import { Github, ExternalLink, Target, Users, ShoppingBag } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ExternalLink, Github, ShieldCheck, Users } from 'lucide-react';
 
 const projects = [
   {
-    icon: Target,
-    title: 'Goal Planner',
+    icon: ShieldCheck,
+    title: 'AI-Based Online Exam Proctoring System',
     description:
-      'A Goal Planner application that allows users to manage goals, track progress, and store data efficiently. Features a clean interface for setting, tracking, and achieving personal and professional goals.',
-    techStack: ['Flask (Python)', 'HTML & CSS', 'SQLite'],
-    category: 'Full Stack',
-    link: 'https://github.com/Patil-Kaveri',
-    gradientFrom: 'oklch(0.45 0.22 264)',
-    gradientTo: 'oklch(0.55 0.20 240)',
-    badgeBg: 'rgba(60,100,220,0.08)',
-    badgeColor: 'oklch(0.40 0.20 264)',
-    accentBar: 'linear-gradient(90deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))',
+      'An online examination monitoring system that combines browser-based face detection, audio activity monitoring, and tab-switch detection to flag potentially suspicious activity in real time.',
+    techStack: ['React', 'TypeScript', 'TensorFlow.js', 'Python', 'REST APIs'],
+    category: 'AI / Computer Vision',
+    image: '/projects/exam-proctoring-system.png',
+    imageAlt: 'AI-Based Online Exam Proctoring System dashboard',
+    githubUrl: 'https://github.com/Patil-Kaveri/Exam-Proctoring-System',
+    demoUrl: 'https://exam-proctoring-system-seven.vercel.app/',
+    highlights: ['Real-time face detection', 'Audio activity monitoring', 'Tab-switch warnings'],
+    specs: [
+      { label: 'AI Runtime', value: 'TensorFlow.js' },
+      { label: 'Detection', value: 'Face & audio activity' },
+      { label: 'Exam Signals', value: 'Tab-switch monitoring' },
+      { label: 'Interface', value: 'Real-time monitoring' },
+    ],
+    calloutTitle: 'Multi-signal exam monitoring',
+    calloutDescription:
+      'Combines browser-based AI and activity signals to surface potential exam-integrity concerns.',
   },
   {
     icon: Users,
-    title: 'Common Friend Finder',
+    title: 'AI Lead Generation System',
     description:
-      'A Python-based console application that analyzes friend lists using set-based operations to find common, mutual, and unique friends. Menu-driven and user-friendly with intuitive navigation.',
-    techStack: ['Python', 'Data Structures', 'Sets & Dictionaries'],
-    category: 'Python / Logic',
-    link: 'https://github.com/Patil-Kaveri',
-    gradientFrom: 'oklch(0.50 0.16 160)',
-    gradientTo: 'oklch(0.60 0.14 180)',
-    badgeBg: 'rgba(20,160,100,0.08)',
-    badgeColor: 'oklch(0.42 0.16 160)',
-    accentBar: 'linear-gradient(90deg, oklch(0.50 0.16 160), oklch(0.65 0.14 180))',
-  },
-  {
-    icon: ShoppingBag,
-    title: 'EPJ Amazon Project',
-    description:
-      'An academic and practice-based project focused on application-based learning and system understanding. Explores e-commerce concepts and system design principles.',
-    techStack: ['Academic Project', 'System Design', 'Application Learning'],
-    category: 'Academic / Practice',
-    link: 'https://github.com/Patil-Kaveri',
-    gradientFrom: 'oklch(0.60 0.18 60)',
-    gradientTo: 'oklch(0.70 0.16 80)',
-    badgeBg: 'rgba(200,140,20,0.08)',
-    badgeColor: 'oklch(0.50 0.18 60)',
-    accentBar: 'linear-gradient(90deg, oklch(0.60 0.18 60), oklch(0.72 0.16 80))',
+      'A full-stack lead management platform with an interactive dashboard for collecting, organizing, and managing potential customer information.',
+    techStack: ['React', 'Python', 'Flask', 'MongoDB Atlas', 'REST APIs'],
+    category: 'Full Stack',
+    image: '/projects/ai-lead-generation-dashboard.png',
+    imageAlt: 'AI Lead Generation System dashboard',
+    githubUrl: 'https://github.com/Patil-Kaveri/AI-Lead-Generation-System',
+    demoUrl: 'https://ai-lead-generation-system-kaveri.vercel.app/',
+    highlights: ['Create and manage leads', 'MongoDB Atlas integration', 'Responsive dashboard'],
+    specs: [
+      { label: 'Frontend', value: 'React' },
+      { label: 'Backend', value: 'Python + Flask' },
+      { label: 'Data Layer', value: 'MongoDB Atlas' },
+      { label: 'Integration', value: 'REST APIs' },
+    ],
+    calloutTitle: 'Full-stack lead workflow',
+    calloutDescription:
+      'Connects an interactive dashboard to REST APIs and MongoDB Atlas for centralized lead management.',
   },
 ];
 
@@ -71,147 +73,155 @@ export default function Projects() {
   }, []);
 
   return (
-    <section id="projects" ref={sectionRef} className="py-24 bg-white relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-96 h-96 rounded-full opacity-[0.04] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, oklch(0.45 0.22 264), transparent 70%)', transform: 'translate(-30%, -30%)' }}
+    <section
+      id="projects"
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#050a14] py-24 text-slate-100"
+    >
+      <div
+        className="pointer-events-none absolute -left-40 top-12 h-96 w-96 rounded-full opacity-10 blur-3xl"
+        style={{ background: 'radial-gradient(circle, #06b6d4, transparent 70%)' }}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Section Header */}
-        <div className="section-reveal text-center mb-16">
-          <span className="inline-block text-xs font-semibold tracking-widest uppercase mb-3"
-            style={{ color: 'oklch(0.45 0.18 264)' }}>
-            Portfolio
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="section-reveal mb-14 text-center">
+          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-[0.24em] text-cyan-400">
+            Selected work
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            <span
-              style={{
-                background: 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              Featured
-            </span>
-            <span className="text-foreground"> Projects</span>
+          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Featured Projects
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm">
-            A selection of projects that showcase my skills in web development, Python, and
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-slate-400">
+            A closer look at projects where I apply AI, full-stack development, and practical
             problem-solving.
           </p>
-          <div className="mt-4 mx-auto h-1 w-16 rounded-full"
-            style={{ background: 'linear-gradient(90deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))' }}
-          />
+          <div className="mx-auto mt-5 h-px w-20 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-7">
           {projects.map((project, index) => (
-            <div
+            <article
               key={project.title}
-              className={`section-reveal section-reveal-delay-${Math.min(index + 1, 4)}`}
+              className={`section-reveal section-reveal-delay-${Math.min(index + 1, 4)} group rounded-2xl border border-slate-800/90 bg-[#0b1322] p-5 shadow-[0_20px_70px_rgba(0,0,0,0.22)] transition duration-300 hover:border-cyan-900/80 sm:p-7 lg:p-8`}
             >
-              <div
-                className="group h-full flex flex-col rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-                style={{
-                  background: 'rgba(255,255,255,0.90)',
-                  backdropFilter: 'blur(16px)',
-                  borderColor: 'rgba(255,255,255,0.3)',
-                  boxShadow: '0 4px 20px rgba(80,80,200,0.08)',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = `0 20px 50px rgba(80,80,200,0.18)`;
-                  (e.currentTarget as HTMLElement).style.borderColor = `${project.gradientFrom}40`;
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(80,80,200,0.08)';
-                  (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.3)';
-                }}
-              >
-                {/* Decorative accent bar */}
-                <div className="h-1.5 w-full flex-shrink-0" style={{ background: project.accentBar }} />
-
-                <div className="flex flex-col flex-1 p-6">
-                  {/* Header */}
-                  <div className="flex items-start justify-between mb-4">
-                    <div
-                      className="w-11 h-11 rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300"
-                      style={{ background: `linear-gradient(135deg, ${project.gradientFrom}, ${project.gradientTo})` }}
-                    >
-                      <project.icon className="w-5 h-5 text-white" />
-                    </div>
-                    <span
-                      className="text-xs font-semibold px-3 py-1 rounded-full"
-                      style={{
-                        background: project.badgeBg,
-                        color: project.badgeColor,
-                        border: `1px solid ${project.badgeColor}25`,
-                      }}
-                    >
+              <div className="grid gap-8 lg:grid-cols-[1.35fr_0.9fr] lg:gap-10">
+                <div className="flex min-w-0 flex-col">
+                  <div className="mb-5 flex flex-wrap items-center gap-2">
+                    <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-cyan-300">
                       {project.category}
+                    </span>
+                    <span className="rounded-full border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-[11px] font-medium text-slate-300">
+                      Software Developer
                     </span>
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="font-bold text-foreground text-lg mb-2">{project.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-4">
+                  <div className="flex items-start gap-3">
+                    <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-cyan-500/20 bg-cyan-500/10 text-cyan-300">
+                      <project.icon className="h-4 w-4" />
+                    </div>
+                    <div>
+                      <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.2em] text-cyan-400">
+                        Project {String(index + 1).padStart(2, '0')}
+                      </p>
+                      <h3 className="text-xl font-bold leading-tight text-white sm:text-2xl">
+                        {project.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-300">
                     {project.description}
                   </p>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-1.5 mb-5">
+                  <p className="mb-3 mt-6 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    Engineering highlights
+                  </p>
+                  <ul className="space-y-2.5">
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-2.5 text-xs leading-5 text-slate-300">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-400" />
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap gap-1.5">
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium transition-all duration-200 hover:scale-105"
-                        style={{
-                          background: project.badgeBg,
-                          color: project.badgeColor,
-                          border: `1px solid ${project.badgeColor}20`,
-                        }}
+                        className="rounded-md border border-slate-700/80 bg-[#070e1b] px-2 py-1 text-[10px] font-medium text-slate-300"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex gap-2 mt-auto">
+                  <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-800 pt-5">
                     <a
-                      href={project.link}
+                      href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all duration-200 hover:scale-105"
-                      style={{ borderColor: 'rgba(0,0,0,0.12)' }}
+                      className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-cyan-950/30 transition hover:brightness-110"
                     >
-                      <Github className="w-3.5 h-3.5" />
-                      GitHub
+                      View Live Demo
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                     <a
-                      href={project.link}
+                      href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
-                      style={{
-                        background: `linear-gradient(135deg, ${project.gradientFrom}, ${project.gradientTo})`,
-                        boxShadow: `0 4px 12px ${project.gradientFrom}40`,
-                      }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.boxShadow = `0 8px 24px ${project.gradientFrom}60`;
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.boxShadow = `0 4px 12px ${project.gradientFrom}40`;
-                      }}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-slate-500 hover:bg-slate-700"
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      View Details
+                      <Github className="h-3.5 w-3.5" />
+                      Source Code
+                      <ExternalLink className="h-3 w-3 text-slate-400" />
                     </a>
                   </div>
                 </div>
+
+                <aside className="self-start rounded-xl border border-slate-800 bg-[#060c18] p-4 sm:p-5">
+                  <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-400">
+                      Project overview
+                    </span>
+                    <span className="font-mono text-[9px] text-slate-500">
+                      {String(index + 1).padStart(2, '0')} / 02
+                    </span>
+                  </div>
+
+                  <div className="mb-3 overflow-hidden rounded-xl border border-slate-700/80 bg-[#020617]">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      className="h-52 w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] sm:h-60"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    {project.specs.map((spec) => (
+                      <div key={spec.label} className="min-h-[65px] rounded-lg border border-slate-800/90 bg-[#0b1322] p-3">
+                        <p className="text-[9px] font-medium uppercase tracking-wider text-slate-500">
+                          {spec.label}
+                        </p>
+                        <p className="mt-2 text-xs font-semibold leading-4 text-slate-200">
+                          {spec.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-3 rounded-lg border border-cyan-900/50 bg-cyan-950/20 p-3.5">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300">
+                      <project.icon className="h-3.5 w-3.5" />
+                      {project.calloutTitle}
+                    </div>
+                    <p className="mt-2 text-[11px] leading-5 text-slate-400">
+                      {project.calloutDescription}
+                    </p>
+                  </div>
+                </aside>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

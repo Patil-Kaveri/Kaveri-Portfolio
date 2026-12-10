@@ -4,7 +4,6 @@ import animate from 'tailwindcss-animate';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  darkMode: ['class'],
   content: ['index.html', 'src/**/*.{js,ts,jsx,tsx,html,css}'],
   theme: {
     container: {
@@ -16,7 +15,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['DM Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       colors: {
         border: 'oklch(var(--border))',

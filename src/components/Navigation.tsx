@@ -6,6 +6,9 @@ const navLinks = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'DSA & Stats', href: '#coding' },
+  { label: 'Certificates', href: '#certifications' },
+  { label: 'Terminal', href: '#terminal' },
   { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -51,7 +54,7 @@ export default function Navigation() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? 'shadow-lg border-b'
-          : 'bg-transparent border-b border-transparent'
+          : 'border-b border-slate-800'
       }`}
       style={
         scrolled
@@ -62,7 +65,12 @@ export default function Navigation() {
               borderColor: 'rgba(255,255,255,0.3)',
               boxShadow: '0 4px 24px rgba(80,80,200,0.10)',
             }
-          : {}
+          : {
+              background: 'rgba(7,12,22,0.86)',
+              backdropFilter: 'blur(20px)',
+              WebkitBackdropFilter: 'blur(20px)',
+              borderColor: 'rgba(148,163,184,0.14)',
+            }
       }
     >
       <nav className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,7 +86,7 @@ export default function Navigation() {
             >
               <Code2 className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-foreground text-sm tracking-tight">
+            <span className="text-sm font-bold tracking-tight" style={{ color: scrolled ? '#111827' : '#f8fafc' }}>
               Kaveri
               <span
                 style={{
@@ -94,21 +102,25 @@ export default function Navigation() {
           </button>
 
           {/* Desktop Nav */}
-          <ul className="hidden md:flex items-center gap-1">
+          <ul className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="relative px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group"
+                    className="relative whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group"
                     style={{
-                      color: isActive ? 'oklch(0.45 0.22 264)' : undefined,
+                      color: isActive ? (scrolled ? 'oklch(0.45 0.22 264)' : '#67e8f9') : undefined,
                     }}
                   >
                     <span
                       className={`relative z-10 transition-colors duration-200 ${
-                        isActive ? '' : 'text-muted-foreground hover:text-foreground'
+                        isActive
+                          ? ''
+                          : scrolled
+                            ? 'text-muted-foreground hover:text-foreground'
+                            : 'text-slate-300 hover:text-white'
                       }`}
                     >
                       {link.label}
@@ -136,7 +148,7 @@ export default function Navigation() {
           {/* CTA Button */}
           <button
             onClick={() => handleNavClick('#contact')}
-            className="hidden md:inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            className="hidden xl:inline-flex whitespace-nowrap items-center px-4 py-2 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg"
             style={{
               background: 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.55 0.20 290))',
               boxShadow: '0 4px 12px rgba(80,80,200,0.25)',
@@ -151,21 +163,35 @@ export default function Navigation() {
             Hire Me
           </button>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors duration-200"
-            style={{ background: isOpen ? 'oklch(0.45 0.22 264 / 0.08)' : undefined }}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-2 xl:hidden">
+            <button
+              onClick={() => handleNavClick('#contact')}
+              className="inline-flex whitespace-nowrap items-center rounded-lg px-3 py-2 text-xs font-semibold text-white shadow-md transition-transform duration-200 hover:scale-105"
+              style={{
+                background: 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.55 0.20 290))',
+              }}
+            >
+              Hire Me
+            </button>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className={`p-2 rounded-lg transition-colors duration-200 ${
+                scrolled ? 'text-muted-foreground hover:text-foreground' : 'text-slate-300 hover:text-white'
+              }`}
+              style={{ background: isOpen ? 'oklch(0.45 0.22 264 / 0.08)' : undefined }}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
           <div
-            className="md:hidden border-t py-3 px-2 space-y-1 rounded-b-2xl"
+            className="xl:hidden border-t py-3 px-2 space-y-1 rounded-b-2xl"
             style={{
               background: 'rgba(255,255,255,0.97)',
               backdropFilter: 'blur(20px)',
