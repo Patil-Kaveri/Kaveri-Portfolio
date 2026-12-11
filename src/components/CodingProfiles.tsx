@@ -25,6 +25,29 @@ const codechefAchievements = [
   { icon: CalendarCheck, tier: 'Diamond', detail: '100-day coding streak' },
 ];
 
+const codechefCertificates = [
+  {
+    title: 'Amazon Coding Interview Questions',
+    url: 'https://www.codechef.com/certificates/public/0c274ef',
+  },
+  {
+    title: 'TCS Codevita Problems',
+    url: 'https://www.codechef.com/certificates/public/a696770',
+  },
+  {
+    title: 'Build with Flask: Web Development for Beginners',
+    url: 'https://www.codechef.com/certificates/public/6a7c3ae',
+  },
+  {
+    title: '500 Difficulty Rating',
+    url: 'https://www.codechef.com/certificates/public/e9233d4',
+  },
+  {
+    title: 'Practice Go',
+    url: 'https://www.codechef.com/certificates/public/abad441',
+  },
+];
+
 const cardStyle = {
   background: 'rgba(12,19,33,0.94)',
   borderColor: '#1e293b',
@@ -120,6 +143,17 @@ export default function CodingProfiles() {
               ))}
             </div>
 
+            <a href={profileLinks.leetcode} target="_blank" rel="noopener noreferrer"
+              className="mt-4 block overflow-hidden rounded-xl border"
+              style={{ background: '#080e1a', borderColor: '#1e293b' }}
+              aria-label="Open Kaveri's LeetCode badge list">
+              <img
+                src="/badges/leetcode-badge-list.png"
+                alt="LeetCode badges earned"
+                className="mx-auto h-[150px] w-full rounded-xl object-contain"
+              />
+            </a>
+
             <p className="mt-4 text-xs leading-relaxed text-slate-400">
               Practice progress, earned badges, and current contest standing.
             </p>
@@ -212,6 +246,40 @@ export default function CodingProfiles() {
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 transition-colors hover:text-amber-200">
               Verify Codeforces profile <ExternalLink className="w-3 h-3" />
             </a>
+          </article>
+        </div>
+
+        <div className="section-reveal section-reveal-delay-2 mt-5">
+          <article className="rounded-2xl border p-5 sm:p-6"
+            style={{ background: 'linear-gradient(120deg, #0d1524, #080d18)', borderColor: '#1e293b' }}>
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border"
+                style={{ background: 'rgba(245,158,11,0.10)', borderColor: 'rgba(245,158,11,0.20)', color: '#fbbf24' }}>
+                <SiCodechef className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-[10px] font-semibold uppercase tracking-widest text-amber-300">CodeChef certificates</p>
+                <h3 className="mt-1 text-lg font-bold text-white">Completed courses &amp; practice milestones</h3>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {codechefCertificates.map((certificate) => (
+                <a key={certificate.url} href={certificate.url} target="_blank" rel="noopener noreferrer"
+                  className="group flex min-h-20 items-center gap-3 rounded-xl border p-4 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40"
+                  style={{ background: '#080e1a', borderColor: '#1e293b' }}>
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg"
+                    style={{ background: 'rgba(245,158,11,0.10)', color: '#fbbf24' }}>
+                    <Award className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-bold leading-snug text-slate-100">{certificate.title}</p>
+                    <p className="mt-1 text-[11px] text-slate-500">CodeChef Certificate</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4 flex-shrink-0 text-slate-500 transition-colors group-hover:text-amber-300" />
+                </a>
+              ))}
+            </div>
           </article>
         </div>
 
