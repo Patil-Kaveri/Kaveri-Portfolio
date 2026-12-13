@@ -1,4 +1,5 @@
 import {
+  Award,
   ArrowRight,
   Code2,
   Download,
@@ -7,6 +8,7 @@ import {
   Linkedin,
   Mail,
   Sparkles,
+  Trophy,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { SiCodechef, SiCodeforces, SiLeetcode } from 'react-icons/si';
@@ -16,10 +18,10 @@ const EMAIL = 'patilkaveri313@gmail.com';
 const EMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 
 const highlights = [
-  { value: '8.37', label: 'B.Tech CGPA', detail: 'Parul University' },
-  { value: '500+', label: 'Problems solved', detail: 'LeetCode' },
-  { value: '1,000+', label: 'Problem milestone', detail: 'CodeChef Diamond Batch' },
-  { value: '2027', label: 'Graduation', detail: 'B.Tech CSE–AI' },
+  { value: '8.37', label: 'B.Tech CGPA', detail: 'Parul University', icon: GraduationCap, accent: 'cyan' },
+  { value: '500+', label: 'Problems solved', detail: 'LeetCode', icon: Trophy, accent: 'amber' },
+  { value: '1,000+', label: 'Problem milestone', detail: 'CodeChef Diamond Batch', icon: Code2, accent: 'blue' },
+  { value: '2027', label: 'Graduation', detail: 'B.Tech CSE–AI', icon: Award, accent: 'violet' },
 ];
 
 const socialLinks = [
@@ -171,17 +173,33 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {highlights.map((highlight, index) => (
-            <div key={highlight.label} className="rounded-2xl border p-4 transition-colors hover:border-cyan-400/30 sm:p-5"
-              style={{ background: 'rgba(12,19,33,0.90)', borderColor: '#1e293b' }}>
-              <p className={`text-2xl font-extrabold sm:text-3xl ${index % 2 === 0 ? 'text-cyan-300' : 'text-amber-300'}`}>
-                {highlight.value}
-              </p>
-              <p className="mt-1 text-xs font-semibold text-slate-100">{highlight.label}</p>
-              <p className="mt-1 text-[10px] text-slate-500">{highlight.detail}</p>
-            </div>
-          ))}
+        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {highlights.map((highlight) => {
+            const Icon = highlight.icon;
+            const accentClass = {
+              cyan: 'text-cyan-300',
+              amber: 'text-amber-300',
+              blue: 'text-blue-400',
+              violet: 'text-violet-400',
+            }[highlight.accent];
+
+            return (
+              <div
+                key={highlight.label}
+                className="relative min-h-32 rounded-2xl border p-4 pr-16 transition-colors sm:p-5 sm:pr-16"
+                style={{ background: 'rgba(12,19,33,0.90)', borderColor: '#1e293b' }}
+              >
+                <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-800/80">
+                  <Icon className={`h-5 w-5 ${accentClass}`} aria-hidden="true" />
+                </span>
+                <p className={`text-2xl font-extrabold sm:text-3xl ${accentClass}`}>
+                  {highlight.value}
+                </p>
+                <p className="mt-1 text-xs font-semibold text-slate-100">{highlight.label}</p>
+                <p className="mt-1 text-[10px] text-slate-500">{highlight.detail}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

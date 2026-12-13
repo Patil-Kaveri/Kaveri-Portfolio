@@ -2,12 +2,31 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 
 const skillGroups = [
-  { title: 'Languages', skills: ['Python', 'C++', 'JavaScript', 'TypeScript'] },
-  { title: 'Frameworks & Libraries', skills: ['React', 'Django', 'Flask', 'TensorFlow.js'] },
-  { title: 'AI & Computer Vision', skills: ['Computer Vision', 'Face Detection', 'Audio Monitoring'] },
-  { title: 'Databases & Storage', skills: ['MongoDB Atlas', 'MySQL', 'SQLite'] },
-  { title: 'Web & APIs', skills: ['HTML5', 'CSS3', 'REST APIs'] },
-  { title: 'Developer Tools', skills: ['Git & GitHub', 'Postman', 'VS Code', 'Linux'] },
+  { title: 'Languages', skills: ['Python', 'C++', 'Java', 'JavaScript', 'TypeScript'] },
+  {
+    title: 'Frameworks & Libraries',
+    skills: ['React', 'Next.js', 'Node.js', 'Express.js', 'FastAPI', 'Django', 'Flask', 'TensorFlow.js'],
+  },
+  {
+    title: 'AI & Computer Vision',
+    skills: ['Computer Vision', 'OpenCV', 'Face Detection', 'Audio Monitoring'],
+  },
+  {
+    title: 'Databases & Storage',
+    skills: ['MongoDB Atlas', 'MySQL', 'SQLite', 'PostgreSQL', 'Cloudinary'],
+  },
+  {
+    title: 'Web & APIs',
+    skills: ['HTML5', 'CSS3', 'Tailwind CSS', 'REST APIs', 'JWT', 'OAuth 2.0'],
+  },
+  {
+    title: 'Cloud & Systems',
+    skills: ['AWS', 'Linux', 'Computer Networks', 'Git & GitHub', 'Postman', 'VS Code'],
+  },
+  {
+    title: 'Data Structures & Algorithms',
+    skills: ['Data Structures', 'Algorithms', 'Problem Solving', 'Time & Space Complexity'],
+  },
   {
     title: 'Professional Skills',
     skills: ['Communication', 'Teamwork', 'Problem-solving', 'Critical Thinking', 'Adaptability'],

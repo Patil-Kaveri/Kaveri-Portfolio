@@ -44,9 +44,13 @@ export default function Terminal() {
       id: 0,
       command: '',
       output: (
-        <p className="text-slate-300">
-          Portfolio shell ready. Type <code className="text-cyan-300">help</code> to see available commands.
-        </p>
+        <div className="space-y-1">
+          <p className="text-emerald-300">Welcome to Kaveri Patil&apos;s interactive portfolio shell.</p>
+          <p className="text-slate-300">
+            Type <code className="text-cyan-300">help</code> to view available commands, or try{' '}
+            <code className="text-cyan-300">skills</code>.
+          </p>
+        </div>
       ),
     },
   ]);
@@ -117,10 +121,13 @@ export default function Terminal() {
         return {
           output: (
             <div className="space-y-1">
-              <p><span className="text-violet-300">Languages:</span> Python, C++, JavaScript, TypeScript</p>
-              <p><span className="text-violet-300">Web:</span> React, Flask, Django, HTML5, CSS3, REST APIs</p>
-              <p><span className="text-violet-300">AI:</span> TensorFlow.js, computer vision, face detection, audio monitoring</p>
-              <p><span className="text-violet-300">Data &amp; tools:</span> MongoDB Atlas, MySQL, SQLite, Git, Postman, VS Code, Linux</p>
+              <p><span className="text-violet-300">Languages:</span> Python, C++, Java, JavaScript, TypeScript</p>
+              <p><span className="text-violet-300">Frameworks:</span> React, Next.js, Node.js, Express.js, FastAPI, Django, Flask</p>
+              <p><span className="text-violet-300">AI:</span> TensorFlow.js, Computer Vision, OpenCV, face detection, audio monitoring</p>
+              <p><span className="text-violet-300">Data &amp; storage:</span> MongoDB Atlas, MySQL, SQLite, PostgreSQL, Cloudinary</p>
+              <p><span className="text-violet-300">Web &amp; security:</span> HTML5, CSS3, Tailwind CSS, REST APIs, JWT, OAuth 2.0</p>
+              <p><span className="text-violet-300">Cloud &amp; systems:</span> AWS, Linux, Computer Networks, Git, Postman, VS Code</p>
+              <p><span className="text-violet-300">Core CS:</span> Data Structures and Algorithms</p>
             </div>
           ),
         };

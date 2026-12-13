@@ -4,12 +4,11 @@ import { Menu, X, Code2 } from 'lucide-react';
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'DSA & Stats', href: '#coding' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Certificates', href: '#certifications' },
   { label: 'Terminal', href: '#terminal' },
-  { label: 'Services', href: '#services' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -109,7 +108,8 @@ export default function Navigation() {
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="relative whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group"
+                    className="nav-link relative whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 group"
+                    aria-current={isActive ? 'page' : undefined}
                     style={{
                       color: isActive ? (scrolled ? 'oklch(0.45 0.22 264)' : '#67e8f9') : undefined,
                     }}
@@ -125,13 +125,6 @@ export default function Navigation() {
                     >
                       {link.label}
                     </span>
-                    {/* Active indicator */}
-                    {isActive && (
-                      <span
-                        className="absolute bottom-0.5 left-1/2 -translate-x-1/2 h-0.5 w-4 rounded-full"
-                        style={{ background: 'linear-gradient(90deg, oklch(0.45 0.22 264), oklch(0.60 0.18 290))' }}
-                      />
-                    )}
                     {/* Hover background */}
                     <span
                       className={`absolute inset-0 rounded-lg transition-opacity duration-200 ${
@@ -152,12 +145,6 @@ export default function Navigation() {
             style={{
               background: 'linear-gradient(135deg, oklch(0.45 0.22 264), oklch(0.55 0.20 290))',
               boxShadow: '0 4px 12px rgba(80,80,200,0.25)',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 8px 24px rgba(80,80,200,0.40)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 12px rgba(80,80,200,0.25)';
             }}
           >
             Hire Me
@@ -206,7 +193,8 @@ export default function Navigation() {
                 <button
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
-                  className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
+                  className="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200"
+                  aria-current={isActive ? 'page' : undefined}
                   style={{
                     color: isActive ? 'oklch(0.45 0.22 264)' : undefined,
                     background: isActive ? 'oklch(0.45 0.22 264 / 0.08)' : undefined,

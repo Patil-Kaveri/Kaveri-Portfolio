@@ -381,7 +381,105 @@ a,
 button,
 input,
 textarea {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-duration: 240ms;
+}
+
+/* Consistent, restrained interaction feedback */
+:where(a, button, [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a):focus-visible {
+  outline: 2px solid rgba(103, 232, 249, 0.85);
+  outline-offset: 3px;
+}
+
+:where(a[href], button:not(:disabled), [role="button"]) {
+  cursor: pointer;
+}
+
+button:not(:disabled) {
+  position: relative;
+}
+
+button:not(:disabled)::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  border: 1px solid rgba(103, 232, 249, 0.32);
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.045);
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity 240ms ease,
+    transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:is(main article, main button:not(:disabled), main a[href], main [role="button"], header nav button) {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 260ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+main article:hover {
+  z-index: 2;
+  transform: translateY(-4px) !important;
+  border-color: rgba(103, 232, 249, 0.34) !important;
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    0 5px 14px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045) !important;
+}
+
+:is(main button:not(:disabled), main a[href], main [role="button"], header nav button):hover {
+  z-index: 3;
+  transform: translateY(-3px) !important;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.26),
+    0 3px 8px rgba(0, 0, 0, 0.12) !important;
+  border-color: rgba(103, 232, 249, 0.28);
+}
+
+:is(main button:not(:disabled), main a[href], main [role="button"], header nav button):active {
+  transform: translateY(1px) scale(0.98) !important;
+  transition-duration: 100ms;
+}
+
+.nav-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #22d3ee, #818cf8);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  width: 24px;
 }
 
 /* Respect reduced motion */
@@ -400,5 +498,18 @@ textarea {
   .hero-badge-animate {
     animation: none !important;
     opacity: 1 !important;
+  }
+
+  :is(main article, main button, main a, main [role="button"], header nav button) {
+    transition-duration: 0.01ms !important;
+  }
+
+  button:not(:disabled)::before {
+    transition-duration: 0.01ms !important;
+  }
+
+  :is(main article, main button, main a, main [role="button"], header nav button):hover {
+    transform: none !important;
+    filter: none;
   }
 }

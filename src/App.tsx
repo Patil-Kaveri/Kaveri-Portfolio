@@ -6,7 +6,6 @@ import Projects from './components/Projects';
 import CodingProfiles from './components/CodingProfiles';
 import Certificates from './components/Certificates';
 import Terminal from './components/Terminal';
-import Services from './components/Services';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -17,12 +16,11 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Projects />
         <CodingProfiles />
+        <Skills />
         <Certificates />
         <Terminal />
-        <Services />
         <Contact />
       </main>
       <Footer />
